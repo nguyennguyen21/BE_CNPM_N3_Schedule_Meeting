@@ -50,7 +50,7 @@ builder.Services.AddAuthentication(options =>
         IssuerSigningKey = new SymmetricSecurityKey(keyBytes)
     };
 
-    // ✅ Hỗ trợ token qua query string cho SignalR
+    
     options.Events = new JwtBearerEvents
     {
         OnMessageReceived = context =>
@@ -79,9 +79,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseCors("AllowAll");
-app.UseRouting(); // ← BẮT BUỘC
+app.UseRouting(); 
 
-// ✅ Map Hub TRƯỚC UseAuthentication
+
 app.MapHub<MeetingHub>("/meetingHub");
 
 app.UseAuthentication();
@@ -91,5 +91,6 @@ app.MapGet("/", () => "Hello World!");
 app.MapUserEndpoints();
 app.MapMeetingEndpoints();
 app.MapEventEndpoints();
+
 
 app.Run();

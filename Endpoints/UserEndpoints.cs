@@ -68,6 +68,26 @@ public static class UserEndpoints
             return Results.Created($"/api/users/{user.Id}", new { user.Id, user.Username, user.Fullname, user.Role });
         });
 
+
+        // Thêm ngay sau dòng map GET by ID hoặc ở cuối nhóm userGroup
+        userGroup.MapGet("/me", async (HttpContext httpContext, ApplicationDbContext context) =>
+        {
+            var userIdClaim = httpContext.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (string.IsNullOrEmpty(userIdClaim) || !Guid.TryParse(userIdClaim, out var userId))
+                return Results.Unauthorized();
+
+            var user = await context.Users.FindAsync(userId);
+            if (user == null)
+                return Results.NotFound(new { message = "User not found." });
+
+            return Results.Ok(new
+            {
+                user.Id,
+                user.Username,
+                user.Fullname,
+                user.Role
+            });
+        }).RequireAuthorization();
         // PUT: /api/users/{id}
         userGroup.MapPut("/{id:guid}", async (Guid id, User updatedUser, ApplicationDbContext context) =>
         {
@@ -76,7 +96,7 @@ public static class UserEndpoints
 
             var existingUser = await context.Users.FindAsync(id);
             if (existingUser is null)
-                return Results.NotFound("User not found.");
+                return Results.NotFound("Use r not found.");
 
             var usernameExists = await context.Users
                 .AnyAsync(u => u.Username == updatedUser.Username && u.Id != id);
@@ -157,6 +177,8 @@ public static class UserEndpoints
 
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
+
+    
 }
 
 // DTOs

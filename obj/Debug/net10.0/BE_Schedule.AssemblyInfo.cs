@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BE_Schedule")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4c0e04731f91bacf2ed39edd4e09030c867aefbd")]
 [assembly: System.Reflection.AssemblyProductAttribute("BE_Schedule")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BE_Schedule")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

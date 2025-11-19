@@ -125,3 +125,4 @@ C:\Users\khainguyen\Desktop\BE_Schedule\bin\Debug\net10.0\Microsoft.IdentityMode
 C:\Users\khainguyen\Desktop\BE_Schedule\bin\Debug\net10.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 C:\Users\khainguyen\Desktop\BE_Schedule\bin\Debug\net10.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\khainguyen\Desktop\BE_Schedule\bin\Debug\net10.0\System.IdentityModel.Tokens.Jwt.dll
+C:\Users\khainguyen\Desktop\BE_Schedule\obj\Debug\net10.0\BE_Schedule.sourcelink.json
